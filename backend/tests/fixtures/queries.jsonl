@@ -1,0 +1,6 @@
+{"question_id":"fixture-01","query":"How many BGP routes can a Socket accept and how can I reduce prefixes?","relevant_article_ids":["doc-bgp-routes"]}
+{"question_id":"fixture-02","query":"What does NO_PROPOSAL_CHOSEN mean for an IPsec tunnel?","relevant_article_ids":["doc-ipsec"]}
+{"question_id":"fixture-03","query":"What should I collect before rebooting a Socket after an upgrade?","relevant_article_ids":["doc-upgrade"]}
+{"question_id":"fixture-04","query":"What is Socket HA split brain?","relevant_article_ids":["doc-ha"]}
+{"question_id":"fixture-05","query":"When is an MFA token code requested again on a trusted device?","relevant_article_ids":["doc-mfa"]}
+

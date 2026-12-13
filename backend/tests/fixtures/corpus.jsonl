@@ -1,0 +1,6 @@
+{"article_id":"doc-bgp-routes","title":"BGP route limits","content":"A Cato Socket accepts a maximum of 1024 routes from a BGP neighbor. Reduce prefixes with summary routes or BGP filtering."}
+{"article_id":"doc-ipsec","title":"IPsec phase 2 failure","content":"NO_PROPOSAL_CHOSEN can indicate an IKE phase two parameter mismatch. Compare encryption, integrity, PFS and DH group proposals."}
+{"article_id":"doc-upgrade","title":"Socket offline after upgrade","content":"When a Socket reports no open tunnel after the grace time, collect console logs before rebooting because a reboot destroys those logs."}
+{"article_id":"doc-ha","title":"Socket HA split brain","content":"HA split brain means both Sockets believe they are active. Verify the pair health in CMA and keep the designated Socket handling traffic."}
+{"article_id":"doc-mfa","title":"Cato MFA expiration","content":"A Cato MFA token expires after its validity window. A trusted device is not challenged again until its trust period ends."}
+
