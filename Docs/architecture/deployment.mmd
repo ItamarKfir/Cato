@@ -1,0 +1,12 @@
+flowchart TB
+    B[Reviewer browser] --> UI[Streamlit container :8501]
+    UI --> API[FastAPI container :8000]
+    API --> DB[(PostgreSQL 16 + pgvector :5433)]
+    API --> GEM[Google Gemini API]
+    API --> EMB[FastEmbed BGE-small local model]
+    API -. optional OTLP .-> PHX[Phoenix container :6006]
+    B --> ADM[Optional pgAdmin :5050]
+    ADM --> DB
+    SEED[Committed DB seed / KB snapshot] --> DB
+    VOL[(Docker volumes)] --- DB
+    VOL --- PHX

@@ -1,0 +1,18 @@
+flowchart LR
+    U[Customer / reviewer browser] --> UI[Streamlit UI]
+    UI --> API[FastAPI]
+    API --> PRE[Redaction and precheck]
+    PRE --> LG[LangGraph workflow]
+    LG --> TRI[Triage agent]
+    TRI --> KNOW[Knowledge agent]
+    TRI --> DIAG[Diagnostics agent]
+    KNOW --> RAG[Hybrid RAG]
+    RAG --> VEC[(PostgreSQL pgvector)]
+    DIAG --> TOOLS[Typed support tools]
+    TOOLS --> DATA[Accounts / tickets / telemetry / policies]
+    KNOW --> RES[Resolution agent]
+    DIAG --> RES
+    RES --> VALID[Action and evidence validation]
+    VALID --> HITL[Human approval or safe action]
+    API --> TRACE[(PostgreSQL durable trace)]
+    API -. sanitized spans .-> PHX[Phoenix]
