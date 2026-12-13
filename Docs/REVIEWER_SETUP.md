@@ -91,6 +91,22 @@ GOOGLE_API_KEY=your_key_here
 ```
 
 Leave `RUN_LIVE_MODEL_TESTS=0` for normal use. Never commit `.env`.
+Only `GOOGLE_API_KEY` is required for the standard Docker flow. `DATABASE_URL` is prefilled
+for local development and overwritten inside Compose; model prices, Phoenix, API URL and demo
+tokens are optional defaults.
+
+### Exact first-run checklist
+
+1. Install and start Docker Desktop or Docker Engine.
+2. Clone the repository and copy `.env.example` to `.env`.
+3. Add only your `GOOGLE_API_KEY`.
+4. Run `docker compose --profile application up --build -d`.
+5. Confirm `db` and `backend` are healthy.
+6. Verify both health URLs.
+7. Open http://localhost:8501 and run a customer prompt.
+8. Switch to **Escalation Board** and verify the relevant reviewer queue.
+9. For Operations, click **Open daily ticket report** in the reviewer sidebar.
+10. Reset generated activity after tests so the demo remains clean.
 
 ## 2. Start and verify the application
 
@@ -143,6 +159,10 @@ Open:
 The `/health` response means FastAPI completed application startup, including database schema,
 support seed, RAG manifest and retrieval-store initialization. It does not verify Gemini quota;
 the first chat does that.
+
+No crawl, embedding rebuild, database dump import, local Python installation or package
+installation is required for this normal Docker path. On a fresh volume, PostgreSQL restores
+the committed pgvector dump automatically.
 
 ## 3. Ready-to-run live demos
 
@@ -232,6 +252,28 @@ incident/contract evidence, so the agent must not treat the amount as verified.
 
 ## 5. Tests and evaluation
 
+### Optional local Python setup
+
+The normal reviewer path does **not** require Python. Local Python is only needed to rerun
+paid exporters or host-side verification scripts into the repository files:
+
+Windows PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python -m pip install -e ".[test,observability]"
+```
+
+macOS/Linux:
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e ".[test,observability]"
+```
+
+Keep the Docker application running while using the live exporters.
+
 ### Deterministic tests
 
 Docker:
@@ -247,7 +289,21 @@ Local Python:
 ```
 
 No LLM key or paid inference is needed for the deterministic suite, except the explicitly
-skipped paid-model smoke test.
+skipped paid-model smoke test. The Docker image installs the test extra, so the Docker test
+command works without a host Python installation.
+
+To run the paid smoke test explicitly:
+
+```text
+RUN_LIVE_MODEL_TESTS=1 docker compose --profile application run --rm backend pytest backend/tests/integration/test_google_model_smoke.py
+```
+
+On Windows PowerShell set it for the process first:
+
+```powershell
+$env:RUN_LIVE_MODEL_TESTS='1'
+docker compose --profile application run --rm backend pytest backend/tests/integration/test_google_model_smoke.py
+```
 
 ### Retrieval evaluation
 
@@ -265,8 +321,10 @@ These generate Recall@K and MRR for deterministic fixtures and the 35 labeled qu
 The existing live runner executes 45 messages: 10 existing demo cases plus all 35 supplied
 technical questions.
 
-```text
-docker compose --profile application run --rm backend python -m backend.scripts.run_live_e2e
+The runner is optional and requires the local Python setup shown below:
+
+```powershell
+.\.venv\Scripts\python -m backend.scripts.run_live_e2e
 ```
 
 Requires the running database/API and `GOOGLE_API_KEY`; it uses paid model calls and persists
@@ -275,9 +333,11 @@ test activity. The committed submission uses the dedicated final exporters below
 
 Generate the assignment answer and scenario artifacts:
 
-```text
-python -m backend.scripts.export_answers
-python -m backend.scripts.eval_scenarios
+Optional artifact regeneration requires local Python from the development section:
+
+```powershell
+.\.venv\Scripts\python -m backend.scripts.export_answers
+.\.venv\Scripts\python -m backend.scripts.eval_scenarios
 ```
 
 These write `Docs/submission/answers.md`,
@@ -304,8 +364,8 @@ authorized Support reviewer. The report covers all 54 seeded/generated tickets a
 
 Generate the second file-based channel:
 
-```text
-python -m backend.scripts.generate_daily_ops_report
+```powershell
+.\.venv\Scripts\python -m backend.scripts.generate_daily_ops_report
 ```
 
 The command writes `reports/daily_operations.md` and
@@ -339,12 +399,15 @@ Use the UI reset controls for repeatable demos instead of deleting the database 
 
 Verify persistence across a backend restart:
 
-```text
-python -m backend.scripts.verify_persistence
+```powershell
+.\.venv\Scripts\python -m backend.scripts.verify_persistence
 ```
 
 It creates an approval, restarts the backend, verifies persistence, records a reviewer
 decision, and cleans its generated data by default.
+
+This verification script is optional. It runs Docker commands from the host, so it must be
+launched with local Python rather than from inside the backend container.
 
 ## 9. Troubleshooting
 

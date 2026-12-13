@@ -12,7 +12,7 @@ COPY config.yaml /app/config.yaml
 COPY Docs /app/Docs
 COPY data /app/data
 
-RUN pip install --no-cache-dir '.[observability]'
+RUN pip install --no-cache-dir '.[observability,test]'
 
 EXPOSE 8000 8501
 

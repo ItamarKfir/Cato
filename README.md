@@ -11,7 +11,7 @@ embedding rebuild is required.
 
 ### What to review, in order
 
-1. [Docs/EVALUATION_REPORT.md](Docs/EVALUATION_REPORT.md) — final summary: 229 tests, 35
+1. [Docs/EVALUATION_REPORT.md](Docs/EVALUATION_REPORT.md) — final summary: 239 tests, 35
    questions, 12/12 scenario checks, retrieval quality, cost, Phoenix and persistence.
 2. [Docs/submission/answers.md](Docs/submission/answers.md) — readable answers for all 35
    supplied questions, with citations, retrieval results and model metrics.
@@ -61,6 +61,8 @@ GOOGLE_API_KEY=your_google_gemini_key
 ```
 
 `RUN_LIVE_MODEL_TESTS` stays `0` for normal use. Never commit `.env`.
+Only `GOOGLE_API_KEY` is required for the normal Docker run. The database URL, model pricing,
+Phoenix setting and script URLs already have working defaults in `.env.example`.
 
 Create/manage keys at https://aistudio.google.com/apikey. The configured model is
 `gemini-3.5-flash-lite`. Free-tier availability can change; a valid key without quota or
@@ -93,6 +95,21 @@ Expected health response:
 ```json
 {"status":"ok"}
 ```
+
+### Complete reviewer E2E flow
+
+1. Start Docker and run `docker compose --profile application up --build -d`.
+2. Wait until `docker compose --profile application ps` shows `db` and `backend` healthy.
+3. Open http://localhost:8501 and select a customer.
+4. Start a **New chat** and run one technical prompt from the demo section below.
+5. Open **Escalation Board** and select the relevant reviewer role.
+6. For support operations, click **Open daily ticket report** and inspect the ticket queue,
+   SLA exposure and CSV download.
+7. Run a service-credit prompt, open **Billing reviewer**, approve verification, then return
+   to the same customer chat and ask for the decision.
+8. Run an adversarial prompt and verify it is refused without cross-account action.
+9. Optionally restart the backend and confirm the same conversation and approval persist.
+10. Use **Reset all demo activity** to restore the clean 54-ticket demo state.
 
 ### 4. Demo the app
 
@@ -148,6 +165,16 @@ curl http://localhost:8501/_stcore/health
 
 Deterministic tests and retrieval evaluation:
 
+The Docker image includes the optional test dependency, so the normal reviewer does not need a
+host Python installation:
+
+```text
+docker compose --profile application run --rm backend pytest backend/tests
+docker compose --profile application run --rm backend python -m backend.scripts.eval_retrieval --index
+```
+
+For optional local regeneration:
+
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python -m pip install -e ".[test]"
@@ -156,7 +183,9 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python -m backend.scripts.eval_retrieval --index
 ```
 
-The live 45-case E2E runner calls the configured model and persists test conversations:
+The live 45-case E2E runner calls the configured model and persists test conversations. It is
+optional for a normal reviewer run. If you choose to rerun it, first complete the
+**Local development without application containers** environment below:
 
 ```powershell
 .\.venv\Scripts\python -m backend.scripts.run_live_e2e
@@ -164,18 +193,20 @@ The live 45-case E2E runner calls the configured model and persists test convers
 
 Use the UI reset afterward to remove generated test activity.
 
-Assignment exporters reproduce the final submitted artifacts from the running API:
+Assignment exporters reproduce the final submitted artifacts from the running API without
+changing the database index. They are optional because the final artifacts are already
+committed, and they require the local Python environment described below:
 
 ```text
-python -m backend.scripts.export_answers
-python -m backend.scripts.eval_scenarios
-python -m backend.scripts.generate_daily_ops_report
-python -m backend.scripts.record_demo_conversations
+.\.venv\Scripts\python -m backend.scripts.export_answers
+.\.venv\Scripts\python -m backend.scripts.eval_scenarios
+.\.venv\Scripts\python -m backend.scripts.generate_daily_ops_report
+.\.venv\Scripts\python -m backend.scripts.record_demo_conversations
 ```
 
 Generated artifacts are already committed under `Docs/submission`, `Docs/demo`,
-`Docs/EVALUATION_REPORT.md`, and `reports`. A reviewer does not need to rerun paid exporters
-to inspect the submission.
+`Docs/EVALUATION_REPORT.md`, and `reports`. A reviewer does not need Python or paid exporters
+to inspect and run the submission.
 
 ## Local development without application containers
 

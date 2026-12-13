@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 import psycopg
 
 from backend.app.agents.models import (
@@ -12,7 +14,6 @@ from backend.app.agents.tools.models import ToolStatus
 from backend.app.agents.tools.policy import get_policy
 from backend.app.agents.tools.sla import get_sla
 from backend.app.agents.tools.store import (
-    DEFAULT_DATABASE_URL,
     seed_support_data,
 )
 from backend.app.agents.tools.telemetry import TelemetryTools
@@ -36,7 +37,11 @@ def authenticated(email: str, account_id: str, *site_ids: str) -> Principal:
 def test_support_seed_imports_all_supplied_accounts_and_tickets() -> None:
     counts = seed_support_data(load_config())
 
-    with psycopg.connect(DEFAULT_DATABASE_URL) as connection:
+    database_url = os.getenv(
+        "DATABASE_URL",
+        "postgresql://cato:cato@localhost:5433/cato_rag",
+    )
+    with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
             cursor.execute("SELECT count(*) FROM support_accounts")
             account_count = cursor.fetchone()[0]

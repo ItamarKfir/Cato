@@ -19,9 +19,12 @@ from backend.app.rag.vector_store import (
 DEFAULT_DATABASE_URL = "postgresql://cato:cato@localhost:5433/cato_rag"
 
 
+def database_url() -> str:
+    return os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL)
+
+
 def test_pgvector_extension_persists_a_vector_round_trip() -> None:
-    database_url = os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL)
-    with psycopg.connect(database_url) as connection:
+    with psycopg.connect(database_url()) as connection:
         with connection.cursor() as cursor:
             cursor.execute("CREATE EXTENSION IF NOT EXISTS vector")
             cursor.execute("DROP TABLE IF EXISTS rag_bootstrap_probe")
@@ -65,7 +68,7 @@ def test_snapshot_ingestion_is_idempotent_and_searchable() -> None:
     first = ingest_snapshot(config, embeddings)
     second = ingest_snapshot(config, embeddings)
 
-    with psycopg.connect(DEFAULT_DATABASE_URL) as connection:
+    with psycopg.connect(database_url()) as connection:
         with connection.cursor() as cursor:
             cursor.execute(f'SELECT count(*) FROM "{first.table_name}"')
             row_count = cursor.fetchone()[0]
@@ -135,7 +138,7 @@ def test_dense_and_lexical_search_work_independently() -> None:
         k=1,
         filter={"source_type": "public_kb"},
     )[0]
-    with psycopg.connect(DEFAULT_DATABASE_URL) as connection:
+    with psycopg.connect(database_url()) as connection:
         with connection.cursor() as cursor:
             cursor.execute(
                 f"""
