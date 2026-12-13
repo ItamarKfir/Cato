@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.vscode/
+reports/*
+!reports/answers_evaluation.json
+!reports/scenario_evaluation.json
+!reports/daily_operations.json
+!reports/daily_operations.md
+!reports/persistence_restart.json
+!reports/final_evaluation.json
+data/index_manifests/
+

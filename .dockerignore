@@ -1,0 +1,8 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+reports
+data/index_manifests
+Docs/support_agent_home_task/*.docx

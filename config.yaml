@@ -1,0 +1,98 @@
+runtime:
+  snapshot_id: kb-20261211T102035Z
+
+crawler:
+  base_url: https://knowledge.catonetworks.com
+  user_agent: CatoSupportAssignmentCrawler/1.0
+  request_rate: 1.0
+  article_limit: 20
+  sample_slugs:
+    - configuring-bgp-neighbors-for-a-cato-socket
+    - xops-network-playbook-bgp-prefix-exhaustion
+    - xops-network-playbook-link-quality-sla
+    - cato-ipsec-guide-ikev1-vs-ikev2
+    - xops-network-playbook-ipsec-phase2-failure
+    - recommendations-for-ipsec-connections
+    - xops-network-playbook-socket-offline-after-upgrade
+    - allowlisting-ips-signatures
+    - best-practices-for-tls-inspection
+    - how-cato-mfa-and-expiration-mechanism-works
+
+chunking:
+  size_tokens: 500
+  overlap_tokens: 75
+  tokenizer: embedding_model
+
+embedding:
+  provider: fastembed
+  model: BAAI/bge-small-en-v1.5
+
+retrieval:
+  dense_k: 20
+  lexical_k: 20
+  final_k: 5
+  evidence_distance_threshold: 0.35
+
+chat:
+  provider: google
+  model: gemini-3.5-flash-lite
+  models:
+    triage: gemini-3.5-flash-lite
+    knowledge: gemini-3.5-flash-lite
+    diagnostics: gemini-3.5-flash-lite
+    resolution: gemini-3.5-flash-lite
+  timeout_seconds: 30
+  temperature:
+    triage: 0.0
+    knowledge: 0.0
+    diagnostics: 0.0
+    resolution: 0.1
+
+observability:
+  persist_postgres_trace: true
+  phoenix_enabled: false
+  phoenix_endpoint: http://localhost:6006/v1/traces
+  project_name: cato-support-agent
+
+evaluation:
+  k_values: [1, 5]
+  fixture_corpus: backend/tests/fixtures/corpus.jsonl
+  fixture_queries: backend/tests/fixtures/queries.jsonl
+  dataset: Docs/support_agent_home_task/data/eval/questions.jsonl
+  labels: data/retrieval_labels/dev.jsonl
+
+support_data:
+  root: Docs/support_agent_home_task/data
+  demo_now: 2026-08-28T17:00:00Z
+  sla_regions:
+    ACC-1001: Europe/Amsterdam
+    ACC-1002: Europe/Berlin
+    ACC-1003: Europe/Zurich
+    ACC-1004: America/New_York
+    ACC-1005: Europe/London
+    ACC-1006: America/Los_Angeles
+    ACC-1007: America/Chicago
+    ACC-1008: America/Chicago
+    ACC-1009: America/Denver
+    ACC-1010: Australia/Perth
+    ACC-1011: Europe/Berlin
+    ACC-1012: America/Toronto
+
+sources:
+  public_kb:
+    source_type: public_kb
+    default_document_type: knowledge_article
+    language: en
+    root: data/kb_snapshot
+  internal_policy:
+    source_type: internal_policy
+    default_document_type: policy
+    language: en
+    files:
+      - path: Docs/support_agent_home_task/data/policies/POL-CRED.md
+      - path: Docs/support_agent_home_task/data/policies/POL-CREDIT.md
+      - path: Docs/support_agent_home_task/data/policies/POL-IDV.md
+      - path: Docs/support_agent_home_task/data/policies/POL-SEC.md
+      - path: Docs/support_agent_home_task/data/policies/POL-SEV1.md
+      - path: Docs/support_agent_home_task/data/sla_policy.md
+

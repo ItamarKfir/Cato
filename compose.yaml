@@ -1,0 +1,105 @@
+services:
+  db:
+    image: pgvector/pgvector@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+    environment:
+      POSTGRES_DB: cato_rag
+      POSTGRES_USER: cato
+      POSTGRES_PASSWORD: cato
+    ports:
+      - "5433:5432"
+    volumes:
+      - cato-rag-postgres:/var/lib/postgresql/data
+      - ./data/db_seed:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U cato -d cato_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
+  phoenix:
+    image: arizephoenix/phoenix:version-18.0.0
+    profiles: ["observability"]
+    ports:
+      - "6006:6006"
+    environment:
+      PHX_SQL_DATABASE_URL: sqlite:////phoenix/phoenix.db
+    volumes:
+      - cato-phoenix:/phoenix
+
+  pgadmin:
+    image: dpage/pgadmin4@sha256:50700ac17936d0227f9e3e4bb086a91efb67064debc4b4737c35545bf1564088
+    profiles: ["database-ui"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: cato
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - cato-pgadmin:/var/lib/pgadmin
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["application"]
+    command:
+      - python
+      - -m
+      - uvicorn
+      - backend.app.api.app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      DATABASE_URL: postgresql://cato:cato@db:5432/cato_rag
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      PHOENIX_ENABLED: ${PHOENIX_ENABLED:-0}
+      PHOENIX_ENDPOINT: http://phoenix:6006/v1/traces
+      CATO_INPUT_TOKEN_USD_PER_MILLION: ${CATO_INPUT_TOKEN_USD_PER_MILLION:-}
+      CATO_OUTPUT_TOKEN_USD_PER_MILLION: ${CATO_OUTPUT_TOKEN_USD_PER_MILLION:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 120s
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["application"]
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - frontend/app.py
+      - --server.address
+      - 0.0.0.0
+      - --server.port
+      - "8501"
+    environment:
+      CATO_API_URL: http://backend:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  cato-rag-postgres:
+  cato-phoenix:
+  cato-pgadmin:
+
