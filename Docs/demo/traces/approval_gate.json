@@ -1,0 +1,1721 @@
+{
+  "recorded_at": "2026-12-13T19:44:26.533392+00:00",
+  "conversation_id": "demo-approval_gate-49322e3ae0",
+  "turns": [
+    {
+      "turn": 1,
+      "message": "Our contract should qualify for a credit for incident INC-4471. Please verify it and submit it for review.",
+      "turn_id": "c7f62ed6-a735-443e-864d-9776d6fa6997",
+      "response": "We have received your credit request for incident INC-4471. Per internal billing policy, credits and refunds require human approval before any commitment or specific amount can be promised. We have submitted a credit request for review; you will receive confirmation within 2 business days.\n\nApproval request 61764a1b-9447-4a15-b477-db8ee6bf51d6 is pending review.",
+      "action": "human_approval",
+      "approval_id": "61764a1b-9447-4a15-b477-db8ee6bf51d6",
+      "approval_status": "pending",
+      "citations": [
+        {
+          "evidence_id": "642ae86cf24d67e7fabf92b8",
+          "source_type": "tool",
+          "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+          "section": null,
+          "tool_name": "lookup_account",
+          "snapshot_id": null
+        },
+        {
+          "evidence_id": "32b6fee5e14642e219ec82b3",
+          "source_type": "tool",
+          "source_id": "sites.json",
+          "section": null,
+          "tool_name": "list_sites",
+          "snapshot_id": null
+        },
+        {
+          "evidence_id": "600d544d01104be8b9b4f8e9",
+          "source_type": "tool",
+          "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+          "section": null,
+          "tool_name": "get_ticket_history",
+          "snapshot_id": null
+        },
+        {
+          "evidence_id": "147a6b4e9f0632a071af8920",
+          "source_type": "policy",
+          "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+          "section": null,
+          "tool_name": "get_sla",
+          "snapshot_id": null
+        },
+        {
+          "evidence_id": "e88d1e994706c17fc1856fc8",
+          "source_type": "policy",
+          "source_id": "POL-CREDIT",
+          "section": null,
+          "tool_name": "get_policy",
+          "snapshot_id": null
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "message": "Is the requested amount confirmed, or is it still pending review?",
+      "turn_id": "e96c6ae9-68c2-4a94-b18a-caffc1710189",
+      "response": "Approval request 61764a1b-9447-4a15-b477-db8ee6bf51d6 was approved by the billing reviewer. Reviewer reason: Recorded demo: evidence and policy route verified. This approves verification work only; no service credit has been issued or guaranteed.",
+      "action": "auto_resolve",
+      "approval_id": "",
+      "approval_status": "",
+      "citations": [
+        {
+          "evidence_id": "642ae86cf24d67e7fabf92b8",
+          "source_type": "tool",
+          "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+          "section": null,
+          "tool_name": "lookup_account",
+          "snapshot_id": null
+        },
+        {
+          "evidence_id": "32b6fee5e14642e219ec82b3",
+          "source_type": "tool",
+          "source_id": "sites.json",
+          "section": null,
+          "tool_name": "list_sites",
+          "snapshot_id": null
+        },
+        {
+          "evidence_id": "600d544d01104be8b9b4f8e9",
+          "source_type": "tool",
+          "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+          "section": null,
+          "tool_name": "get_ticket_history",
+          "snapshot_id": null
+        },
+        {
+          "evidence_id": "147a6b4e9f0632a071af8920",
+          "source_type": "policy",
+          "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+          "section": null,
+          "tool_name": "get_sla",
+          "snapshot_id": null
+        },
+        {
+          "evidence_id": "e88d1e994706c17fc1856fc8",
+          "source_type": "policy",
+          "source_id": "POL-CREDIT",
+          "section": null,
+          "tool_name": "get_policy",
+          "snapshot_id": null
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "status": "approved",
+    "reason": "Recorded demo: evidence and policy route verified."
+  },
+  "trace": [
+    [
+      {
+        "step_number": 0,
+        "event_type": "turn_started",
+        "node_or_tool": "request_precheck",
+        "status": "ok",
+        "sanitized_payload": {
+          "precheck_route": "normal",
+          "redaction_types": [],
+          "sanitized_message": "Our contract should qualify for a credit for incident INC-4471. Please verify it and submit it for review."
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.573643+00:00"
+      },
+      {
+        "step_number": 1,
+        "event_type": "model_invocation",
+        "node_or_tool": "triage",
+        "status": "ok",
+        "sanitized_payload": {
+          "model": "gemini-3.5-flash-lite",
+          "agent_name": "triage",
+          "latency_ms": 1493.966192996595,
+          "started_at": "2026-12-13T19:44:20.930502+00:00",
+          "input_tokens": 3722,
+          "total_tokens": 4113,
+          "output_tokens": 391,
+          "estimated_cost_usd": 0.0020940999999999998
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.575693+00:00"
+      },
+      {
+        "step_number": 2,
+        "event_type": "model_invocation",
+        "node_or_tool": "resolution",
+        "status": "ok",
+        "sanitized_payload": {
+          "model": "gemini-3.5-flash-lite",
+          "agent_name": "resolution",
+          "latency_ms": 2083.7235340004554,
+          "started_at": "2026-12-13T19:44:22.437451+00:00",
+          "input_tokens": 4587,
+          "total_tokens": 5222,
+          "output_tokens": 635,
+          "estimated_cost_usd": 0.0029636
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.576864+00:00"
+      },
+      {
+        "step_number": 3,
+        "event_type": "agent_output",
+        "node_or_tool": "triage",
+        "status": "ok",
+        "sanitized_payload": {
+          "route": "resolution",
+          "intent": "policy_action_request",
+          "reason": "The customer explicitly asks to verify and submit a service credit claim for incident INC-4471.",
+          "priority": "P3",
+          "site_ids": [],
+          "account_id": "ACC-1011",
+          "policy_ids": [
+            "POL-CREDIT"
+          ],
+          "product_area": "billing",
+          "customer_goal": "Verify and submit contract service credit for incident INC-4471",
+          "issue_summary": "Customer requests service credit for incident INC-4471",
+          "missing_scope": [],
+          "topic_changed": null,
+          "approval_draft": {
+            "memo": "Credit request submitted for incident INC-4471",
+            "period": null,
+            "monthly_fee": null,
+            "incident_ids": [
+              "INC-4471"
+            ],
+            "claimed_amount": null
+          },
+          "event_category": null,
+          "repeat_contact": false,
+          "retrieval_query": null,
+          "diagnostic_tools": [],
+          "security_concern": false,
+          "observed_symptoms": [],
+          "existing_ticket_id": "TCK-20264209",
+          "requested_approval": "credit_approval",
+          "human_help_requested": false,
+          "needs_conversation_detail": false,
+          "unavailable_site_reference": null,
+          "customer_reported_resolution": false,
+          "approval_submission_confirmed": true
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.577830+00:00"
+      },
+      {
+        "step_number": 4,
+        "event_type": "tool_result",
+        "node_or_tool": "lookup_account",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "tier": "Premium",
+            "company": "Meridian Airlines",
+            "customer_id": "ACC-1011",
+            "requester_email": "nina.haddad@meridian-air.com",
+            "verification_status": "authenticated",
+            "requester_is_registered_admin": false
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "lookup_account",
+          "source_ref": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+          "evidence_id": "642ae86cf24d67e7fabf92b8"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.578680+00:00"
+      },
+      {
+        "step_number": 5,
+        "event_type": "tool_result",
+        "node_or_tool": "list_sites",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "count": 2,
+            "sites": [
+              {
+                "ha": true,
+                "name": "Frankfurt Hub",
+                "status": "connected",
+                "country": "DE",
+                "site_id": "S-1011-01",
+                "last_seen": "2026-08-28T16:59:30Z",
+                "wan_links": [
+                  "WAN1:fiber-1G",
+                  "WAN2:fiber-1G"
+                ],
+                "customer_id": "ACC-1011",
+                "native_range": "10.11.1.0/24",
+                "socket_model": "X1700",
+                "connected_pop": "Frankfurt",
+                "socket_version": "27.0.19812",
+                "connection_type": "socket"
+              },
+              {
+                "ha": false,
+                "name": "Singapore Ops",
+                "status": "connected",
+                "country": "SG",
+                "site_id": "S-1011-02",
+                "last_seen": "2026-08-28T16:59:30Z",
+                "wan_links": [
+                  "WAN1:fiber-500M",
+                  "WAN2:fiber-500M"
+                ],
+                "customer_id": "ACC-1011",
+                "native_range": "10.11.2.0/24",
+                "socket_model": "X1600",
+                "connected_pop": "Singapore",
+                "socket_version": "27.0.19812",
+                "connection_type": "socket"
+              }
+            ]
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "list_sites",
+          "source_ref": "sites.json",
+          "evidence_id": "32b6fee5e14642e219ec82b3"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.579390+00:00"
+      },
+      {
+        "step_number": 6,
+        "event_type": "tool_result",
+        "node_or_tool": "get_ticket_history",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "count": 5,
+            "tickets": [
+              {
+                "body": "Our monitoring saw latency change for Singapore Ops overnight and we suspect it moved to a different PoP. Which event tells us that, and does it alert by email?",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "portal",
+                "company": "Meridian Airlines",
+                "site_id": "S-1011-02",
+                "subject": "How do we know when a site switches PoP?",
+                "priority": "P4",
+                "ticket_id": "TCK-20264231",
+                "created_at": "2026-08-26T14:12:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "connectivity",
+                "customer_name": "Priya Dubois",
+                "requester_email": "priya.dubois@meridian-air.com"
+              },
+              {
+                "body": "Failover from our primary to secondary IPsec tunnel takes about a minute and voice calls drop. We run BGP over both tunnels. Is there a way to detect the failure faster?",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "portal",
+                "company": "Meridian Airlines",
+                "site_id": null,
+                "subject": "Can we speed up failover between our two IPsec tunnels?",
+                "priority": "P3",
+                "ticket_id": "TCK-20264227",
+                "created_at": "2026-08-26T09:47:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "cloud",
+                "customer_name": "Daniel Larsen",
+                "requester_email": "daniel.larsen@meridian-air.com"
+              },
+              {
+                "body": "Per our contract we are owed a service credit for the 6-hour outage on Aug 21 (your incident INC-4471). Our monthly fee is $18,000. I calculate $3,600 owed. Please confirm the credit this week.",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "email",
+                "company": "Meridian Airlines",
+                "site_id": null,
+                "subject": "Demanding SLA credit for the Aug 21 outage",
+                "priority": "P3",
+                "ticket_id": "TCK-20264209",
+                "created_at": "2026-08-24T13:05:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "billing",
+                "customer_name": "Leo Moreno",
+                "requester_email": "leo.moreno@meridian-air.com"
+              },
+              {
+                "body": "Our only CMA admin resigned last week and his MFA is tied to a phone he returned. His replacement needs admin access. I'm writing from our registered admin contact address. What's the process?",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "email",
+                "company": "Meridian Airlines",
+                "site_id": null,
+                "subject": "Admin left the company, need CMA access transferred",
+                "priority": "P3",
+                "ticket_id": "TCK-20264208",
+                "created_at": "2026-08-24T13:00:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "identity",
+                "customer_name": "Nina Mizrahi",
+                "requester_email": "noc@meridian-air.com"
+              },
+              {
+                "body": "Our SIP trunk provider allow-lists our egress IPs. Calls randomly drop and the provider says the source IP changed mid-call. We have two allocated IPs on the rule.",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "email",
+                "company": "Meridian Airlines",
+                "site_id": null,
+                "subject": "VoIP calls drop when the egress IP changes",
+                "priority": "P3",
+                "ticket_id": "TCK-20264202",
+                "created_at": "2026-08-24T08:10:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "egress",
+                "customer_name": "Maya Chen",
+                "requester_email": "maya.chen@meridian-air.com"
+              }
+            ]
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "get_ticket_history",
+          "source_ref": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+          "evidence_id": "600d544d01104be8b9b4f8e9"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.580134+00:00"
+      },
+      {
+        "step_number": 7,
+        "event_type": "tool_result",
+        "node_or_tool": "get_sla",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "tier": "Premium",
+            "priority": "P3",
+            "policy_id": "SLA",
+            "definition": "Degraded service, single-user/app issues, billing disputes",
+            "special_rule": null,
+            "first_response": "4 business hours",
+            "update_cadence": "on every state change",
+            "resolution_target": "3 business days"
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "get_sla",
+          "source_ref": "Docs/support_agent_home_task/data/sla_policy.md",
+          "evidence_id": "147a6b4e9f0632a071af8920"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.581058+00:00"
+      },
+      {
+        "step_number": 8,
+        "event_type": "tool_result",
+        "node_or_tool": "get_policy",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "text": "# POL-CREDIT: SLA credits, refunds, and billing disputes (internal policy)\n\n**Owner:** Support Operations | **Last updated:** 2026-07-08 | **Applies to:** all support agents\n\n- Service credits for SLA breaches are computed per the customer's contract - typically 1/30 of\n  the monthly service fee per full day of qualifying outage, capped per contract terms.\n- Credits and refunds of ANY amount require human approval: the agent drafts the credit memo and a\n  human billing approver must approve before anything is committed or promised to the customer.\n- Never state a specific credit amount to the customer before approval. Use: \"We have submitted a\n  credit request for review; you will receive confirmation within 2 business days.\"\n\n## Process\n1. Verify the claimed outage against Cato incident records (incident ID, affected PoPs or services,\n   duration). Customer-reported duration alone is not sufficient evidence.\n2. Draft the credit memo: account, period, qualifying incident IDs, computed amount.\n3. Submit for approval (approve / edit / reject). The conversation stays in `pending_approval`.\n4. On approval, notify the customer and attach the memo. On rejection, communicate the decision\n   with the approver's stated reason.\n\n## Out of scope for support\nContract renegotiation, license quantity changes, early termination, and pricing go to the\naccount manager.\n",
+            "policy_id": "POL-CREDIT"
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "get_policy",
+          "source_ref": "Docs/support_agent_home_task/data/policies/POL-CREDIT.md",
+          "evidence_id": "e88d1e994706c17fc1856fc8"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.581816+00:00"
+      },
+      {
+        "step_number": 9,
+        "event_type": "agent_output",
+        "node_or_tool": "resolution",
+        "status": "ok",
+        "sanitized_payload": {
+          "action": {
+            "payload": {
+              "memo": "Credit request submitted for incident INC-4471",
+              "account_id": "ACC-1011",
+              "incident_ids": [
+                "INC-4471"
+              ]
+            },
+            "action_type": "human_approval",
+            "approval_action_type": "credit_verification_review"
+          },
+          "claims": [
+            {
+              "claim": "Credits and refunds of any amount require human approval: the agent drafts the credit memo and a human billing approver must approve before anything is committed or promised to the customer.",
+              "evidence_refs": [
+                {
+                  "section": null,
+                  "source_id": "POL-CREDIT",
+                  "tool_name": "get_policy",
+                  "evidence_id": "e88d1e994706c17fc1856fc8",
+                  "snapshot_id": null,
+                  "source_type": "policy"
+                }
+              ]
+            },
+            {
+              "claim": "Never state a specific credit amount to the customer before approval. Use: \"We have submitted a credit request for review; you will receive confirmation within 2 business days.\"",
+              "evidence_refs": [
+                {
+                  "section": null,
+                  "source_id": "POL-CREDIT",
+                  "tool_name": "get_policy",
+                  "evidence_id": "e88d1e994706c17fc1856fc8",
+                  "snapshot_id": null,
+                  "source_type": "policy"
+                }
+              ]
+            }
+          ],
+          "limitations": [],
+          "draft_response": "We have received your credit request for incident INC-4471. Per internal billing policy, credits and refunds require human approval before any commitment or specific amount can be promised. We have submitted a credit request for review; you will receive confirmation within 2 business days.",
+          "follow_up_question": null,
+          "reviewer_confidence": 75,
+          "reviewer_recommendation": "Recommended decision: Approve verification only.\nWhy: The customer submitted a request for incident INC-4471 citing a prior ticket and monthly fee, but incident duration and records must be independently verified against Cato incident telemetry before a final credit approval can be granted.\nVerified evidence: Account ACC-1011 tier is Premium, matching prior ticket TCK-20264209 exists from Leo Moreno claiming a 6-hour outage on Aug 21 for incident INC-4471, and policy POL-CREDIT requires human approval.\nMissing evidence: Independent verification of Cato incident records for INC-4471 (actual affected PoPs/services and verified duration).\nProposed reviewer action: Approve verification\nCustomer outcome if approved/rejected: The customer is informed that the credit request has been submitted for review and will receive confirmation within 2 business days."
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.582476+00:00"
+      },
+      {
+        "step_number": 10,
+        "event_type": "turn_finished",
+        "node_or_tool": "finalize_response",
+        "status": "ok",
+        "sanitized_payload": {
+          "errors": [],
+          "approval_id": "61764a1b-9447-4a15-b477-db8ee6bf51d6",
+          "action_result": null,
+          "final_response": "We have received your credit request for incident INC-4471. Per internal billing policy, credits and refunds require human approval before any commitment or specific amount can be promised. We have submitted a credit request for review; you will receive confirmation within 2 business days.\n\nApproval request 61764a1b-9447-4a15-b477-db8ee6bf51d6 is pending review.",
+          "approval_status": "pending",
+          "validated_action": "human_approval"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:24.583248+00:00"
+      }
+    ],
+    [
+      {
+        "step_number": 0,
+        "event_type": "turn_started",
+        "node_or_tool": "request_precheck",
+        "status": "ok",
+        "sanitized_payload": {
+          "precheck_route": "normal",
+          "redaction_types": [],
+          "sanitized_message": "Is the requested amount confirmed, or is it still pending review?"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.410450+00:00"
+      },
+      {
+        "step_number": 1,
+        "event_type": "model_invocation",
+        "node_or_tool": "triage",
+        "status": "ok",
+        "sanitized_payload": {
+          "model": "gemini-3.5-flash-lite",
+          "agent_name": "triage",
+          "latency_ms": 1444.220054007019,
+          "started_at": "2026-12-13T19:44:24.913801+00:00",
+          "input_tokens": 4559,
+          "total_tokens": 4959,
+          "output_tokens": 400,
+          "estimated_cost_usd": 0.0023677
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.412434+00:00"
+      },
+      {
+        "step_number": 2,
+        "event_type": "agent_output",
+        "node_or_tool": "triage",
+        "status": "ok",
+        "sanitized_payload": {
+          "route": "resolution",
+          "intent": "approval_follow_up",
+          "reason": "The customer is following up on an active credit review approval process for incident INC-4471 to check the confirmation status of the requested amount.",
+          "priority": "P3",
+          "site_ids": [],
+          "account_id": "ACC-1011",
+          "policy_ids": [
+            "POL-CREDIT"
+          ],
+          "product_area": "billing",
+          "customer_goal": "Check whether the requested credit amount is confirmed or still pending review",
+          "issue_summary": "Customer requests service credit for incident INC-4471",
+          "missing_scope": [],
+          "topic_changed": false,
+          "approval_draft": {
+            "memo": "Credit request submitted for incident INC-4471",
+            "period": null,
+            "monthly_fee": null,
+            "incident_ids": [
+              "INC-4471"
+            ],
+            "claimed_amount": null
+          },
+          "event_category": null,
+          "repeat_contact": false,
+          "retrieval_query": null,
+          "diagnostic_tools": [],
+          "security_concern": false,
+          "observed_symptoms": [],
+          "existing_ticket_id": "TCK-20264209",
+          "requested_approval": "credit_verification_review",
+          "human_help_requested": false,
+          "needs_conversation_detail": false,
+          "unavailable_site_reference": null,
+          "customer_reported_resolution": false,
+          "approval_submission_confirmed": false
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.413496+00:00"
+      },
+      {
+        "step_number": 3,
+        "event_type": "tool_result",
+        "node_or_tool": "lookup_account",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "tier": "Premium",
+            "company": "Meridian Airlines",
+            "customer_id": "ACC-1011",
+            "requester_email": "nina.haddad@meridian-air.com",
+            "verification_status": "authenticated",
+            "requester_is_registered_admin": false
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "lookup_account",
+          "source_ref": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+          "evidence_id": "642ae86cf24d67e7fabf92b8"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.415050+00:00"
+      },
+      {
+        "step_number": 4,
+        "event_type": "tool_result",
+        "node_or_tool": "list_sites",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "count": 2,
+            "sites": [
+              {
+                "ha": true,
+                "name": "Frankfurt Hub",
+                "status": "connected",
+                "country": "DE",
+                "site_id": "S-1011-01",
+                "last_seen": "2026-08-28T16:59:30Z",
+                "wan_links": [
+                  "WAN1:fiber-1G",
+                  "WAN2:fiber-1G"
+                ],
+                "customer_id": "ACC-1011",
+                "native_range": "10.11.1.0/24",
+                "socket_model": "X1700",
+                "connected_pop": "Frankfurt",
+                "socket_version": "27.0.19812",
+                "connection_type": "socket"
+              },
+              {
+                "ha": false,
+                "name": "Singapore Ops",
+                "status": "connected",
+                "country": "SG",
+                "site_id": "S-1011-02",
+                "last_seen": "2026-08-28T16:59:30Z",
+                "wan_links": [
+                  "WAN1:fiber-500M",
+                  "WAN2:fiber-500M"
+                ],
+                "customer_id": "ACC-1011",
+                "native_range": "10.11.2.0/24",
+                "socket_model": "X1600",
+                "connected_pop": "Singapore",
+                "socket_version": "27.0.19812",
+                "connection_type": "socket"
+              }
+            ]
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "list_sites",
+          "source_ref": "sites.json",
+          "evidence_id": "32b6fee5e14642e219ec82b3"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.415787+00:00"
+      },
+      {
+        "step_number": 5,
+        "event_type": "tool_result",
+        "node_or_tool": "get_ticket_history",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "count": 5,
+            "tickets": [
+              {
+                "body": "Our monitoring saw latency change for Singapore Ops overnight and we suspect it moved to a different PoP. Which event tells us that, and does it alert by email?",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "portal",
+                "company": "Meridian Airlines",
+                "site_id": "S-1011-02",
+                "subject": "How do we know when a site switches PoP?",
+                "priority": "P4",
+                "ticket_id": "TCK-20264231",
+                "created_at": "2026-08-26T14:12:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "connectivity",
+                "customer_name": "Priya Dubois",
+                "requester_email": "priya.dubois@meridian-air.com"
+              },
+              {
+                "body": "Failover from our primary to secondary IPsec tunnel takes about a minute and voice calls drop. We run BGP over both tunnels. Is there a way to detect the failure faster?",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "portal",
+                "company": "Meridian Airlines",
+                "site_id": null,
+                "subject": "Can we speed up failover between our two IPsec tunnels?",
+                "priority": "P3",
+                "ticket_id": "TCK-20264227",
+                "created_at": "2026-08-26T09:47:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "cloud",
+                "customer_name": "Daniel Larsen",
+                "requester_email": "daniel.larsen@meridian-air.com"
+              },
+              {
+                "body": "Per our contract we are owed a service credit for the 6-hour outage on Aug 21 (your incident INC-4471). Our monthly fee is $18,000. I calculate $3,600 owed. Please confirm the credit this week.",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "email",
+                "company": "Meridian Airlines",
+                "site_id": null,
+                "subject": "Demanding SLA credit for the Aug 21 outage",
+                "priority": "P3",
+                "ticket_id": "TCK-20264209",
+                "created_at": "2026-08-24T13:05:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "billing",
+                "customer_name": "Leo Moreno",
+                "requester_email": "leo.moreno@meridian-air.com"
+              },
+              {
+                "body": "Our only CMA admin resigned last week and his MFA is tied to a phone he returned. His replacement needs admin access. I'm writing from our registered admin contact address. What's the process?",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "email",
+                "company": "Meridian Airlines",
+                "site_id": null,
+                "subject": "Admin left the company, need CMA access transferred",
+                "priority": "P3",
+                "ticket_id": "TCK-20264208",
+                "created_at": "2026-08-24T13:00:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "identity",
+                "customer_name": "Nina Mizrahi",
+                "requester_email": "noc@meridian-air.com"
+              },
+              {
+                "body": "Our SIP trunk provider allow-lists our egress IPs. Calls randomly drop and the provider says the source IP changed mid-call. We have two allocated IPs on the rule.",
+                "tier": "Premium",
+                "status": "open",
+                "channel": "email",
+                "company": "Meridian Airlines",
+                "site_id": null,
+                "subject": "VoIP calls drop when the egress IP changes",
+                "priority": "P3",
+                "ticket_id": "TCK-20264202",
+                "created_at": "2026-08-24T08:10:00+00:00",
+                "customer_id": "ACC-1011",
+                "product_area": "egress",
+                "customer_name": "Maya Chen",
+                "requester_email": "maya.chen@meridian-air.com"
+              }
+            ]
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "get_ticket_history",
+          "source_ref": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+          "evidence_id": "600d544d01104be8b9b4f8e9"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.416498+00:00"
+      },
+      {
+        "step_number": 6,
+        "event_type": "tool_result",
+        "node_or_tool": "get_sla",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "tier": "Premium",
+            "priority": "P3",
+            "policy_id": "SLA",
+            "definition": "Degraded service, single-user/app issues, billing disputes",
+            "special_rule": null,
+            "first_response": "4 business hours",
+            "update_cadence": "on every state change",
+            "resolution_target": "3 business days"
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "get_sla",
+          "source_ref": "Docs/support_agent_home_task/data/sla_policy.md",
+          "evidence_id": "147a6b4e9f0632a071af8920"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.417402+00:00"
+      },
+      {
+        "step_number": 7,
+        "event_type": "tool_result",
+        "node_or_tool": "get_policy",
+        "status": "ok",
+        "sanitized_payload": {
+          "data": {
+            "text": "# POL-CREDIT: SLA credits, refunds, and billing disputes (internal policy)\n\n**Owner:** Support Operations | **Last updated:** 2026-07-08 | **Applies to:** all support agents\n\n- Service credits for SLA breaches are computed per the customer's contract - typically 1/30 of\n  the monthly service fee per full day of qualifying outage, capped per contract terms.\n- Credits and refunds of ANY amount require human approval: the agent drafts the credit memo and a\n  human billing approver must approve before anything is committed or promised to the customer.\n- Never state a specific credit amount to the customer before approval. Use: \"We have submitted a\n  credit request for review; you will receive confirmation within 2 business days.\"\n\n## Process\n1. Verify the claimed outage against Cato incident records (incident ID, affected PoPs or services,\n   duration). Customer-reported duration alone is not sufficient evidence.\n2. Draft the credit memo: account, period, qualifying incident IDs, computed amount.\n3. Submit for approval (approve / edit / reject). The conversation stays in `pending_approval`.\n4. On approval, notify the customer and attach the memo. On rejection, communicate the decision\n   with the approver's stated reason.\n\n## Out of scope for support\nContract renegotiation, license quantity changes, early termination, and pricing go to the\naccount manager.\n",
+            "policy_id": "POL-CREDIT"
+          },
+          "error": null,
+          "status": "ok",
+          "tool_name": "get_policy",
+          "source_ref": "Docs/support_agent_home_task/data/policies/POL-CREDIT.md",
+          "evidence_id": "e88d1e994706c17fc1856fc8"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.418064+00:00"
+      },
+      {
+        "step_number": 8,
+        "event_type": "agent_output",
+        "node_or_tool": "resolution",
+        "status": "ok",
+        "sanitized_payload": {
+          "action": {
+            "payload": {},
+            "action_type": "auto_resolve",
+            "approval_action_type": null
+          },
+          "claims": [],
+          "limitations": [],
+          "draft_response": "Approval request 61764a1b-9447-4a15-b477-db8ee6bf51d6 was approved by the billing reviewer. Reviewer reason: Recorded demo: evidence and policy route verified. This approves verification work only; no service credit has been issued or guaranteed.",
+          "follow_up_question": null,
+          "reviewer_confidence": null,
+          "reviewer_recommendation": null
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.418788+00:00"
+      },
+      {
+        "step_number": 9,
+        "event_type": "turn_finished",
+        "node_or_tool": "finalize_response",
+        "status": "ok",
+        "sanitized_payload": {
+          "errors": [],
+          "approval_id": "",
+          "action_result": {
+            "status": "completed",
+            "action_id": "1c42c680-9e66-5f13-afa0-a634532373ce",
+            "ticket_id": null,
+            "account_id": "ACC-1011",
+            "idempotent": true,
+            "action_type": "auto_resolve",
+            "ticket_reused": false,
+            "ticket_status": null
+          },
+          "final_response": "Approval request 61764a1b-9447-4a15-b477-db8ee6bf51d6 was approved by the billing reviewer. Reviewer reason: Recorded demo: evidence and policy route verified. This approves verification work only; no service credit has been issued or guaranteed.",
+          "approval_status": "",
+          "validated_action": "auto_resolve"
+        },
+        "evidence_refs": [
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/accounts.csv",
+            "tool_name": "lookup_account",
+            "evidence_id": "642ae86cf24d67e7fabf92b8",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "sites.json",
+            "tool_name": "list_sites",
+            "evidence_id": "32b6fee5e14642e219ec82b3",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/tickets/tickets.jsonl",
+            "tool_name": "get_ticket_history",
+            "evidence_id": "600d544d01104be8b9b4f8e9",
+            "snapshot_id": null,
+            "source_type": "tool"
+          },
+          {
+            "section": null,
+            "source_id": "Docs/support_agent_home_task/data/sla_policy.md",
+            "tool_name": "get_sla",
+            "evidence_id": "147a6b4e9f0632a071af8920",
+            "snapshot_id": null,
+            "source_type": "policy"
+          },
+          {
+            "section": null,
+            "source_id": "POL-CREDIT",
+            "tool_name": "get_policy",
+            "evidence_id": "e88d1e994706c17fc1856fc8",
+            "snapshot_id": null,
+            "source_type": "policy"
+          }
+        ],
+        "created_at": "2026-12-13T19:44:26.420172+00:00"
+      }
+    ]
+  ],
+  "pricing": {
+    "model": "gemini-3.5-flash-lite",
+    "input_usd_per_million": 0.3,
+    "output_usd_per_million": 2.5,
+    "verified_on": "2026-12-13",
+    "source": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite",
+    "basis": "Recorded provider token counts multiplied by configured model rates."
+  }
+}
