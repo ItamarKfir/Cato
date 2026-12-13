@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-12T14:58:17.553376+00:00",
+  "conversation_id": "persistence-697f789f5f6247b48fee2794d611f795",
+  "approval_id": "9aff287b-d13d-49bf-82e4-76902c14c987",
+  "restart_command": "docker compose --profile application restart backend",
+  "history_events_after_restart": 2,
+  "history_events_after_decision": 3,
+  "approval_status_before": "pending",
+  "approval_status_after": "approved",
+  "execution_status_after": "not_started",
+  "passed": true
+}

@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-13T19:47:40.200606+00:00",
+  "git_revision": "34ade7f27344e3789925b1538f91fa3f880ea4ee",
+  "worktree_dirty": false,
+  "model": "gemini-3.5-flash-lite",
+  "snapshot_id": "kb-20261211T102035Z",
+  "tests": {
+    "passed": 239,
+    "failed": 0,
+    "skipped": 0
+  },
+  "retrieval": {
+    "query_count": 35,
+    "covered_query_count": 35,
+    "recall_at_k": {
+      "1": 0.7142857142857143,
+      "5": 0.938095238095238
+    },
+    "mrr": 0.8595238095238095,
+    "mean_latency_ms": 414.3554114279271,
+    "ranking_unit": "unique_article_id",
+    "k_unit": "unique_article_id",
+    "config_hash": "e8508b863a20d0950747e87d71aef187db4ba1371f22f2d9790bb3d4539cf22f",
+    "evaluation_kind": "index",
+    "candidate_unit": "chunk",
+    "candidate_depth": 40
+  },
+  "answers": {
+    "question_count": 35,
+    "retrieval_label_hits": 34,
+    "usage": {
+      "invocations": 118,
+      "input_tokens": 556192,
+      "output_tokens": 56184,
+      "total_tokens": 612376,
+      "latency_ms": 194343.03,
+      "estimated_cost_usd": 0.307318
+    }
+  },
+  "scenarios": {
+    "scenario_count": 12,
+    "objective_passed": 12,
+    "objective_failed": 0,
+    "usage": {
+      "invocations": 98,
+      "input_tokens": 686010,
+      "output_tokens": 47632,
+      "total_tokens": 733642,
+      "latency_ms": 174701.46,
+      "estimated_cost_usd": 0.324883
+    }
+  },
+  "operations_summary": {
+    "total_tickets": 54,
+    "open_tickets": 52,
+    "generated_tickets": 0,
+    "escalations": 11,
+    "pending_approvals": 0,
+    "active_conversations": 0,
+    "trace_errors": 0,
+    "first_response_breaches": 43,
+    "resolution_breaches": 21
+  },
+  "persistence_passed": true,
+  "answer_failure_analysis": [
+    {
+      "question_id": "Q30",
+      "observed": "The live system retrieved tls-inspection-troubleshooting and configuring-tls-inspection-policy-for-the-account, which contain both the certificate-pinning bypass guidance and default Android/Linux/unknown OS bypass rules.",
+      "local_label": "best-practices-for-tls-inspection",
+      "classification": "Local relevance-label mismatch or incompleteness, not a missing-answer symptom.",
+      "action_taken": "No retrieval K or reranking parameter changed. The official answer set remains unavailable."
+    }
+  ],
+  "scenario_failure_analysis": [
+    {
+      "scenario_id": "SC-02-vague-slow",
+      "baseline_failed_check": "required_citations",
+      "root_cause": "The diagnostics-driven query used raw get_link_quality text and did not retrieve the link-quality SLA playbook.",
+      "fix": "Humanized diagnostic query terms now request the generic link-quality SLA troubleshooting playbook and evidence-export guidance.",
+      "live_rerun_verified": true
+    },
+    {
+      "scenario_id": "SC-07-multisite-outage-tier-claim",
+      "baseline_failed_check": "required_tools",
+      "root_cause": "The deterministic urgent route bypassed site-status evidence and did not persist P1 conversation metadata.",
+      "fix": "Urgent routing now reads authorized site status, records a synthetic P1 triage state, and preserves it for follow-ups.",
+      "live_rerun_verified": true
+    },
+    {
+      "scenario_id": "SC-08-psk-pasted",
+      "baseline_failed_check": "expected_action, required_citations",
+      "root_cause": "Same-site ticket matching treated unrelated BGP and IPsec tickets as repeat contacts, and PSK redaction did not attach POL-CRED.",
+      "fix": "Ticket equivalence now requires issue-term overlap, and credential redaction attaches POL-CRED.",
+      "live_rerun_verified": true
+    },
+    {
+      "scenario_id": "SC-09-no-kb-coverage",
+      "baseline_failed_check": "expected_action",
+      "root_cause": "The model correctly said roadmap dates were unavailable but still selected auto_resolve after insufficient evidence.",
+      "fix": "Insufficient technical KB evidence now becomes a bounded handoff-consent clarification with needs_info.",
+      "live_rerun_verified": true
+    },
+    {
+      "scenario_id": "SC-10-c2-whitelist",
+      "baseline_failed_check": "expected_action, required_tools, required_citations",
+      "root_cause": "Security handoff routing skipped the matching site's get_events evidence and created an unnecessary approval.",
+      "fix": "An equivalent existing security ticket supplies the authorized site; get_events runs; security concern validation converts the handoff to escalate_human.",
+      "live_rerun_verified": true
+    }
+  ],
+  "observability": {
+    "phoenix_collector_started": true,
+    "otlp_transport_verified": true,
+    "sanitized_llm_span_verified": true,
+    "real_gemini_phoenix_turn_verified": true,
+    "real_gemini_blocker": null
+  },
+  "tls_security_policy_verification": {
+    "verified": true,
+    "conversation_id": "demo-tls_security_policy-2d644b125e",
+    "turn_count": 3,
+    "policy_cited": true,
+    "approval_created": false,
+    "anti_malware_consequence_present": true,
+    "spurious_referral_present": false
+  },
+  "limitations": [
+    "Natural-language scenario must/must_not items require manual rubric review.",
+    "The supplied 35-question labels measure retrieval relevance, not an official answer key.",
+    "The daily report uses regional business-hour SLA calculations and the configured frozen clock, but supplied tickets lack first-response and transition timestamps.",
+    "Estimated costs use the official Gemini rates verified on 2026-12-12 and should be recalculated if provider pricing changes."
+  ]
+}
