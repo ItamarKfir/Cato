@@ -1,0 +1,18 @@
+{
+  "index_version": "kb-20261211T102035Z-76ecaf086499ddbc",
+  "table_name": "cato_chunks_22db4c1832f18cab",
+  "snapshot_id": "kb-20261211T102035Z",
+  "config_hash": "69fbc998be128abeeee454171abfb10586a0b1e5137a0aa8c4fd63ff3def61f5",
+  "corpus_hash": "7e96690cadacd26389dca4f170ffea242c0289a0904336386a00bcbdc42ebcff",
+  "embedding_provider": "fastembed",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dimensions": 384,
+  "tokenizer": "fastembed-model-tokenizer",
+  "chunk_size_tokens": 500,
+  "chunk_overlap_tokens": 75,
+  "embedding_input_version": "title-type-heading-v1",
+  "article_count": 1376,
+  "chunk_count": 13023,
+  "indexed_at": "2026-12-11T11:28:37.717295Z",
+  "status": "ready"
+}

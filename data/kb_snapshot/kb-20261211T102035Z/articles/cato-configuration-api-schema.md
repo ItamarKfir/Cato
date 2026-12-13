@@ -1,0 +1,1 @@
+This article contains the GraphQL schema for the Cato Configuration API in the [following link](https://api.catonetworks.com/documentation/#mutation-site).
